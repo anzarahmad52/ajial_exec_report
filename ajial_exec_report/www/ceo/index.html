@@ -1,0 +1,90 @@
+{% extends "templates/web.html" %}
+
+{% block head %}
+{{ super() }}
+
+<link rel="stylesheet" href="/ceo/index.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% endblock %}
+
+{% block page_content %}
+<div class="ceo-dashboard" id="ceoRoot" data-theme="light">
+  <div class="ceo-shell">
+
+    <!-- Header -->
+    <div class="ceo-header">
+      <div class="ceo-titlewrap">
+        <h1 class="ceo-title">CEO Executive Dashboard</h1>
+        <div class="ceo-subtitle">Ajial Water • Comprehensive Business Intelligence</div>
+      </div>
+
+      <div class="ceo-controls">
+        <button id="btn_theme" class="ceo-btn ceo-btn-ghost" title="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <select id="range" class="ceo-select">
+          <option value="today">Today</option>
+          <option value="this_week">This Week</option>
+          <option value="this_month" selected>This Month</option>
+          <option value="this_year">This Year</option>
+          <option value="custom">Custom Range</option>
+        </select>
+
+        <div class="ceo-dates" id="customDateRange">
+          <div class="ceo-datefield">
+            <label>From</label>
+            <input type="date" id="from_date" class="ceo-input">
+          </div>
+          <div class="ceo-datefield">
+            <label>To</label>
+            <input type="date" id="to_date" class="ceo-input">
+          </div>
+        </div>
+
+        <button id="btn_refresh" class="ceo-btn ceo-btn-primary">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="ceo-tabs">
+      <button class="ceo-tab active" data-module="selling"><i class="fas fa-chart-line"></i> Selling</button>
+      <button class="ceo-tab" data-module="buying"><i class="fas fa-shopping-cart"></i> Buying</button>
+      <button class="ceo-tab" data-module="stock"><i class="fas fa-boxes"></i> Stock</button>
+      <button class="ceo-tab" data-module="finance"><i class="fas fa-coins"></i> Finance</button>
+      <button class="ceo-tab" data-module="hr"><i class="fas fa-users"></i> HR</button>
+      <div class="ceo-updated" id="last_updated"></div>
+    </div>
+
+    <!-- Module title -->
+    <div class="ceo-modulehead">
+      <h2 id="module_title">Selling (Sales Performance)</h2>
+    </div>
+
+    <!-- Filters row -->
+    <div class="ceo-filters card" id="filters_card"></div>
+
+    <!-- KPI row -->
+    <div class="ceo-kpis" id="kpi_row"></div>
+
+    <!-- Content -->
+    <div class="ceo-grid" id="module_content"></div>
+
+    <!-- Overlay -->
+    <div class="ceo-overlay" id="loadingOverlay" style="display:none;">
+      <div class="ceo-loader"></div>
+      <div class="ceo-overlaytext">Loading dashboard data...</div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script src="/ceo/index.js"></script>
+{% endblock %}

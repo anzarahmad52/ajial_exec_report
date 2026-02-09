@@ -26,8 +26,18 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/ajial_exec_report/css/ajial_exec_report.css"
+app_include_css = [
+    "/assets/ajial_exec_report/css/ceo-dashboard.css"
+]
 # app_include_js = "/assets/ajial_exec_report/js/ajial_exec_report.js"
+app_include_js = [
+    "/assets/ajial_exec_report/js/ceo-dashboard.js"
+]
 
+website_context = {
+    "favicon": "/assets/ajial_exec_report/images/favicon.ico",
+    "splash_image": "/assets/ajial_exec_report/images/splash.png"
+}
 # include js, css files in header of web template
 # web_include_css = "/assets/ajial_exec_report/css/ajial_exec_report.css"
 # web_include_js = "/assets/ajial_exec_report/js/ajial_exec_report.js"
@@ -147,7 +157,11 @@ app_license = "mit"
 
 # Scheduled Tasks
 # ---------------
-
+# scheduler_events = {
+#     "all": [
+#         "ajial_exec_report.ajial_exec_report.api.security.check_rate_limit"
+#     ]
+# }
 # scheduler_events = {
 # 	"all": [
 # 		"ajial_exec_report.tasks.all"
